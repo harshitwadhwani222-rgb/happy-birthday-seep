@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 18th Birthday</title>
+
+<style>
+body{
+margin:0;
+font-family: 'Segoe UI', sans-serif;
+background: linear-gradient(135deg,#ff9a9e,#fad0c4,#fad0c4,#ffdde1);
+height:100vh;
+overflow:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+text-align:center;
+}
+
+.container{
+animation:fade 2s ease;
+padding:20px;
+}
+
+h1{
+font-size:45px;
+animation:pop 1.5s infinite alternate;
+}
+
+p{
+font-size:20px;
+max-width:500px;
+margin:auto;
+line-height:1.6;
+}
+
+button{
+margin-top:30px;
+padding:15px 25px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4e88;
+cursor:pointer;
+box-shadow:0 0 20px rgba(255,255,255,0.7);
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+@keyframes pop{
+from{transform:scale(1)}
+to{transform:scale(1.1)}
+}
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+.heart{
+position:absolute;
+color:white;
+font-size:20px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh)}
+100%{transform:translateY(110vh)}
+}
+
+.message{
+display:none;
+font-size:22px;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Happy 18th Birthday Seep 🎂</h1>
+
+<p>
+Today is not just a birthday…  
+it’s the day the world became softer, kinder and prettier.  
+I genuinely hope you smile the most today.
+</p>
+
+<button onclick="showMessage()">Open Your Surprise 💌</button>
+
+<div class="message" id="msg">
+You deserve peace, happiness and someone who never hurts your heart.  
+May this year give you confidence, self love and beautiful memories 🌙
+</div>
+</div>
+
+<script>
+function showMessage(){
+document.getElementById("msg").style.display="block";
+}
+
+for(let i=0;i<50;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(3+Math.random()*5)+"s";
+heart.style.fontSize=(15+Math.random()*25)+"px";
+document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
